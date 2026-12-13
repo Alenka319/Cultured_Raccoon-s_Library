@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Каталог — Библиотека Культурного Енота{% endblock %}
+
+{% block content %}
+<h1>Каталог русской литературы</h1>
+
+<form action="{{ url_for('index') }}" method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Поиск по названию или автору..."
+        value="{{ search_query }}"
+    >
+    <button type="submit" class="btn btn-primary">Найти</button>
+    {% if search_query %}
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Сбросить</a>
+    {% endif %}
+</form>
+
+<div class="layout">
+    <section class="books">
+        {% if books %}
+            <div class="cards">
+                {% for b in books %}
+                    <a href="{{ url_for('book_detail', book_id=b.id) }}" class="card">
+                        <h3>{{ b.title }}</h3>
+                        <p class="author">{{ b.author }}, {{ b.year }}</p>
+                        <p class="genre">{{ b.genre }}</p>
+                        <p class="rating">
+                            {% if b.reviews %}
+                                {% set avg = (b.reviews | map(attribute='rating') | sum) / (b.reviews | length) %}
+                                ⭐ {{ "%.1f"|format(avg) }} · {{ b.reviews | length }} отз.
+                            {% else %}
+                                нет отзывов
+                            {% endif %}
+                        </p>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">Ничего не найдено 😿</p>
+        {% endif %}
+    </section>
+
+    <aside class="sidebar">
+        <h2>🦝 Енот рекомендует</h2>
+        {% for b in recommendations %}
+            <a href="{{ url_for('book_detail', book_id=b.id) }}" class="rec">
+                <strong>{{ b.title }}</strong>
+                <span>{{ b.author }}</span>
+            </a>
+        {% endfor %}
+    </aside>
+</div>
+{% endblock %}

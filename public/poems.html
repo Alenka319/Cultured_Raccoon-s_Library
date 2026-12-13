@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Стихи и поэмы — Библиотека{% endblock %}
+
+{% block content %}
+<h1>Стихи и поэмы</h1>
+<p style="color: var(--muted); margin-bottom: 20px;">Лирика и крупные поэтические произведения.</p>
+
+<div class="cards">
+    {% for b in books %}
+        <a href="{{ url_for('book_detail', book_id=b.id) }}" class="card">
+            <h3>{{ b.title }}</h3>
+            <p class="author">{{ b.author }}, {{ b.year }}</p>
+            <span class="genre">{{ b.genre }}</span>
+            <p class="rating">
+                {% if b.reviews %}
+                    ⭐ {{ "%.1f"|format((b.reviews | map(attribute='rating') | sum) / (b.reviews | length)) }}
+                {% else %}
+                    нет отзывов
+                {% endif %}
+            </p>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

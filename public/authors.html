@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Авторы — Библиотека{% endblock %}
+
+{% block content %}
+<h1>Наши авторы</h1>
+<p style="color: var(--muted); margin-bottom: 20px;">Выберите автора, чтобы увидеть все его произведения по годам.</p>
+
+<div class="cards">
+    {% for author in authors %}
+        <a href="{{ url_for('author_books', author_name=author) }}" class="card" style="padding: 20px; text-align: center; font-size: 18px;">
+            {{ author }}
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

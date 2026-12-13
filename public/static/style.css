@@ -1,0 +1,267 @@
+:root {
+    --bg: #1b1410;
+    --bg-card: #251b15;
+    --bg-soft: #32241c;
+    --accent: #d4a373;
+    --accent-2: #e9c46a;
+    --text: #f4ece4;
+    --muted: #a99788;
+    --danger: #c0392b;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --primary: #e07a5f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-2); }
+
+/* ---------- Header ---------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    background: var(--bg-card);
+    border-bottom: 2px solid var(--bg-soft);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent-2);
+}
+.site-header nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 28px;
+    margin-top: 24px;
+}
+@media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- Typography ---------- */
+h1 { color: var(--accent-2); margin-top: 0; }
+h2 { color: var(--accent); }
+h3 { color: var(--accent-2); }
+
+/* ---------- Search ---------- */
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--bg-soft);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+.card {
+    display: block;
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--bg-soft);
+    transition: transform 0.15s, border-color 0.15s;
+    color: var(--text);
+}
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+.card h3 { margin: 0 0 6px; }
+.card .author { margin: 0; color: var(--muted); font-size: 14px; }
+.card .genre {
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 2px 10px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--accent-2);
+}
+.card .rating { margin: 10px 0 0; font-size: 13px; color: var(--accent-2); }
+
+.empty { color: var(--muted); font-style: italic; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    background: var(--bg-card);
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--bg-soft);
+    align-self: start;
+}
+.sidebar h2 { margin-top: 0; font-size: 18px; }
+.rec {
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: var(--bg-soft);
+    color: var(--text);
+}
+.rec:hover { background: var(--primary); color: #fff; }
+.rec strong { display: block; }
+.rec span { font-size: 13px; color: var(--muted); }
+.rec:hover span { color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    text-align: center;
+    transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-success { background: var(--success); color: #16301f; }
+.btn-danger  { background: var(--danger); color: #fff; }
+.btn-warning { background: var(--warning); color: #2c1e00; }
+.btn-secondary { background: var(--bg-soft); color: var(--text); }
+.btn-small { padding: 4px 10px; font-size: 12px; }
+
+/* ---------- Flash ---------- */
+.flash {
+    background: var(--bg-soft);
+    color: var(--accent-2);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--accent);
+}
+
+/* ---------- Forms ---------- */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+.form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.form input,
+.form textarea,
+.form select {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--bg-soft);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+}
+.form input:focus,
+.form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* ---------- Book page ---------- */
+.book {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--bg-soft);
+}
+.back {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+.book .meta { color: var(--muted); margin-top: 0; }
+.book .description { font-size: 17px; line-height: 1.6; }
+.book .content {
+    margin: 16px 0;
+    padding: 14px;
+    background: var(--bg-soft);
+    border-radius: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.actions {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+.inline { display: inline; }
+
+/* ---------- Reviews ---------- */
+.reviews { margin-top: 28px; }
+.review {
+    background: var(--bg-soft);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.review p { margin: 6px 0; }
+.review .rating { color: var(--accent-2); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--bg-soft);
+    margin-top: 40px;
+}

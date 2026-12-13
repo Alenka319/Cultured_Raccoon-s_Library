@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Добавить книгу — Библиотека Культурного Енота{% endblock %}
+
+{% block content %}
+<h1>Добавить книгу</h1>
+
+<form method="POST" class="form">
+    <label>Название
+        <input type="text" name="title" required>
+    </label>
+    <label>Автор
+        <input type="text" name="author" required>
+    </label>
+    <label>Год
+        <input type="number" name="year" min="0" max="2100">
+    </label>
+    <label>Жанр
+        <input type="text" name="genre">
+    </label>
+    <label>Краткое описание
+        <textarea name="description" rows="3"></textarea>
+    </label>
+    <label>Текст или ссылка на чтение
+        <textarea name="content" rows="5"></textarea>
+    </label>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад</a>
+    </div>
+</form>
+{% endblock %}

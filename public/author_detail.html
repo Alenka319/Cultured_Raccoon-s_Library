@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ author_name }} — Библиотека{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('authors_list') }}" class="back">← Ко всем авторам</a>
+<h1>Произведения: {{ author_name }}</h1>
+<p style="color: var(--muted);">Отсортировано по году написания</p>
+
+<div class="cards" style="margin-top: 20px;">
+    {% for b in books %}
+        <a href="{{ url_for('book_detail', book_id=b.id) }}" class="card">
+            <h3>{{ b.title }}</h3>
+            <p class="author">{{ b.year }} год</p>
+            <span class="genre">{{ b.genre }}</span>
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}

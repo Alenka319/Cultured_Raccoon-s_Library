@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Редактировать — {{ book.title }}{% endblock %}
+
+{% block content %}
+<h1>Редактировать: {{ book.title }}</h1>
+
+<form method="POST" class="form">
+    <label>Название
+        <input type="text" name="title" value="{{ book.title }}" required>
+    </label>
+    <label>Автор
+        <input type="text" name="author" value="{{ book.author }}" required>
+    </label>
+    <label>Год
+        <input type="number" name="year" value="{{ book.year }}" min="0" max="2100">
+    </label>
+    <label>Жанр
+        <input type="text" name="genre" value="{{ book.genre }}">
+    </label>
+    <label>Краткое описание
+        <textarea name="description" rows="3">{{ book.description }}</textarea>
+    </label>
+    <label>Текст или ссылка на чтение
+        <textarea name="content" rows="5">{{ book.content }}</textarea>
+    </label>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-warning">Обновить</button>
+        <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn btn-secondary">Назад</a>
+    </div>
+</form>
+{% endblock %}
